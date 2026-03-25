@@ -1,0 +1,45 @@
+[tool.black]
+line-length = 120
+extend-exclude = '''
+(
+  (
+      data
+    | fixtures
+    | logs
+    | media
+    | migrations
+    | node_modules
+    | static
+    | templates
+  )/
+)
+'''
+
+[tool.isort]
+profile = "black"
+known_first_party = []
+known_django = "django"
+sections = "FUTURE,STDLIB,THIRDPARTY,DJANGO,FIRSTPARTY,LOCALFOLDER"
+extend_skip = [
+  "data",
+  "fixtures",
+  "logs",
+  "media",
+  "migrations",
+  "node_modules",
+  "static",
+  "templates",
+]
+
+[tool.mypy]
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+exclude = [
+    # "^one\\.py$",  # TOML's double-quoted strings require escaping backslashes
+    # 'two\.pyi$',  # but TOML's single-quoted strings do not
+    # '^three\.',
+    't\.py$',  # but TOML's single-quoted strings do not
+    '__g\.py$',  # but TOML's single-quoted strings do not
+]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
